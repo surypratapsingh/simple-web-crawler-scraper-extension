@@ -69,3 +69,11 @@ describe('readSitemap', () => {
     expect(r.errors).toEqual(['https://x.com/bad.xml: HTTP 500']);
   });
 });
+
+describe('readSitemap entity decoding', () => {
+  it('decodes &amp; once, so an escaped entity in a URL stays literal', async () => {
+    const xml = '<urlset><url><loc>https://x.com/a?q=&amp;lt;b&amp;c=1</loc></url></urlset>';
+    const r = await readSitemap('https://x.com/sitemap.xml', { fetcher: async () => res(xml) });
+    expect(r.urls).toEqual(['https://x.com/a?q=&lt;b&c=1']);
+  });
+});

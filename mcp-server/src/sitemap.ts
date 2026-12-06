@@ -6,7 +6,8 @@ export type Fetcher = (url: string) => Promise<{ ok: boolean; status: number; te
 
 const LOC_RE = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
 const decode = (s: string) =>
-  s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+  // &amp; goes last: decoding it first would turn "&amp;lt;" into "<" instead of "&lt;".
+  s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
 function extractLocs(xml: string): string[] {
   return [...xml.matchAll(LOC_RE)].map((m) => decode(m[1].trim()));

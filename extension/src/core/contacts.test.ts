@@ -75,3 +75,14 @@ describe('listImages', () => {
     expect(listImages(document)).toEqual([{ src: expect.stringMatching(/\/lazy\.jpg$/), alt: 'Lazy', width: 0, height: 0 }]);
   });
 });
+
+describe('scanContacts: obfuscated emails', () => {
+  it('does not turn "at" inside a word into @', () => {
+    set('<p>Write to data (at) metadata (dot) com</p>');
+    expect(scanContacts(document).emails).toEqual(['data@metadata.com']);
+  });
+  it('still reads the [at] and [dot] forms', () => {
+    set('<p>sales [at] shop [dot] in</p>');
+    expect(scanContacts(document).emails).toEqual(['sales@shop.in']);
+  });
+});

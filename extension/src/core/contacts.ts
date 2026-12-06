@@ -9,8 +9,9 @@ const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 // filters out bare digit runs and ISO-date-shaped matches (e.g. 2026-09-21) that this also matches.
 const PHONE_RE = /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?)?\d{2,4}(?:[\s.-]\d{2,4}){1,4}/g;
 const DATE_LIKE = /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$|^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}$/;
-const OBFUSCATED_AT = /\s*\(?at\)?\s*|\s*\[at\]\s*/gi;
-const OBFUSCATED_DOT = /\s*\(?dot\)?\s*|\s*\[dot\]\s*/gi;
+// Only the bracketed forms: a bare "at" or "dot" would also match inside words like "data".
+const OBFUSCATED_AT = /\s*[([]at[)\]]\s*/gi;
+const OBFUSCATED_DOT = /\s*[([]dot[)\]]\s*/gi;
 
 const SOCIAL_DOMAINS: Array<[platform: string, re: RegExp]> = [
   ['x', /(?:^|\.)(?:x\.com|twitter\.com)$/i],
