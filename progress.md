@@ -3,6 +3,11 @@ Newest entry first. Each entry: Done / In progress / Next / Blockers.
 
 > `PLAN.md` is this project's plan file. On Windows, `plan.md` and `PLAN.md` are the same file. Its §11 has the detailed build history.
 
+## 2026-12-07 - Health pass (c44)
+- Done: sitemap.xml entity decoding now decodes &amp; last ("&amp;lt;" stayed "<" before); the obfuscated-email pass only replaces the bracketed (at)/[at] and (dot)/[dot] forms, so "data (at) metadata (dot) com" no longer becomes "d@a@met@...". A vitest test for each; each fails without its fix.
+- Tested: npm test 154 pass, npm run typecheck clean, npm run build ok. E2E not run.
+- Next: review and merge branch c44/webscraper_ex-health. site/index.html not touched.
+
 ## 2026-10-06 - Published to GitHub
 - Done: added MIT LICENSE, package.json metadata (description, license, repository, engines), .gitignore entries for .env and *.bak. README and site now use the real clone URL, and the private artifact link is replaced with `site/index.html`. Typecheck, 112 unit tests and build pass. `git init`, first commit, pushed to the public repo https://github.com/surypratapsingh/simple-web-crawler-scraper-extension.
 - Next: CI workflow (typecheck + unit) if wanted. The user still has to reload the Edge extension (bulk tools show `unknown method batch_*`) and add `mcpServers` to the Claude desktop config while the app is closed.
