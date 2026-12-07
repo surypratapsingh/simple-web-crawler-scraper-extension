@@ -7,8 +7,8 @@ beforeEach(() => set(''));
 
 describe('scanContacts: emails', () => {
   it('reads mailto links and emails in body text, case-insensitively de-duped', () => {
-    set('<a href="mailto:Sales@Example.com">Sales</a><p>Contact us at sales@example.com or support@example.org.</p>');
-    expect(scanContacts(document).emails).toEqual(['sales@example.com', 'support@example.org']);
+    set('<a href="mailto:Sales@Example.com">Sales</a><p>Contact us at sales@example.com or support@example.com.</p>');
+    expect(scanContacts(document).emails).toEqual(['sales@example.com', 'support@example.com']);
   });
 
   it('catches a light "(at)/(dot)" obfuscation on short lines only', () => {
@@ -19,8 +19,8 @@ describe('scanContacts: emails', () => {
   });
 
   it('ignores mailto with a query string suffix', () => {
-    set('<a href="mailto:a@b.com?subject=Hi">mail</a>');
-    expect(scanContacts(document).emails).toEqual(['a@b.com']);
+    set('<a href="mailto:a@example.com?subject=Hi">mail</a>');
+    expect(scanContacts(document).emails).toEqual(['a@example.com']);
   });
 });
 
