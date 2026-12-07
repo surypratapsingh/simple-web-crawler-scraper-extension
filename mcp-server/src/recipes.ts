@@ -55,6 +55,14 @@ export function listRecipes(dir = recipesDir()): Recipe[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as Recipe)
+    .flatMap((f) => {
+      // One hand-edited or half-written file must not hide every other recipe.
+      try {
+        const r = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Recipe;
+        return r && typeof r.name === 'string' && typeof r.tool === 'string' ? [r] : [];
+      } catch {
+        return [];
+      }
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
 }
