@@ -107,9 +107,14 @@ export async function readShopifyCatalog(
       rows.push(...flatten(base, p));
       products++;
     }
-    if (products >= maxProducts || list.length < 250) break;
+    // A full page that hit the cap means more products may follow, even if none were skipped on this page.
+    if (products >= maxProducts) {
+      if (list.length === 250) truncated = true;
+      break;
+    }
+    if (list.length < 250) break;
   }
   if (page > maxPages) truncated = true;
 
-  return { columns: SHOPIFY_COLUMNS, rows, products, pagesRead: page, truncated };
+  return { columns: SHOPIFY_COLUMNS, rows, products, pagesRead: Math.min(page, maxPages), truncated };
 }
